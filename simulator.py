@@ -1,3 +1,4 @@
+from combat import deal_damage
 class Simulator:
     def play_card(self, state, card, target):
         # 檢查能量
@@ -10,9 +11,9 @@ class Simulator:
         # 執行效果
         for effect in card.effects:
             if effect["type"] == "damage":
-                target.hp -= effect["amount"]
+                deal_damage(target, effect["amount"])
 
             elif effect["type"] == "block":
                 state.player.block += effect["amount"]
-
+        state.hand.remove(card)
         return True

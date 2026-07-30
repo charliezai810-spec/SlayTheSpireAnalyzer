@@ -8,6 +8,8 @@ cards = load_cards("data/cards.json")
 # 建立遊戲狀態
 state = GameState()
 
+state.enemies[0].hp = 50
+state.enemies[0].block = 4
 # 手牌
 state.hand = [
     cards["Strike"],
@@ -22,6 +24,7 @@ sim = Simulator()
 
 print("Before")
 print("Enemy HP:", state.enemies[0].hp)
+print("Enemy Block:", state.enemies[0].block)
 print("Energy:", state.energy)
 
 sim.play_card(
@@ -33,4 +36,11 @@ sim.play_card(
 print()
 print("After")
 print("Enemy HP:", state.enemies[0].hp)
+print("Enemy Block:", state.enemies[0].block)
 print("Energy:", state.energy)
+
+print()
+
+print("Hand:")
+for c in state.hand:
+    print("-", c.name)
